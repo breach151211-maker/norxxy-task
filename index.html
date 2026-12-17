@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d0d0f">
+<title>Morxxy Task</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+ --bg:#0d0d0f;
+ --panel:#171719;
+ --panel2:#202022;
+ --gold:#e8bd68;
+ --gold2:#b98b3d;
+ --text:#f6f2e9;
+ --muted:#85817a;
+ --line:#302c25;
+ --green:#76c99a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding-bottom:95px;
+}
+button{font:inherit;cursor:pointer}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:23px 20px 17px;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+.avatar{
+ width:43px;height:43px;border-radius:15px;
+ background:linear-gradient(135deg,#e8bd68,#755324);
+ display:grid;place-items:center;color:#17120a;font-weight:bold;
+}
+main{padding:0 17px}
+.page{display:none;animation:appear .2s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hello{font-size:14px;color:var(--muted);margin:8px 0 5px}
+h1{font-size:25px;margin:0 0 19px}
+.balance-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#292319,#171613 75%);
+ border:1px solid #51402a;border-radius:23px;
+ padding:22px;margin-bottom:17px;
+}
+.balance-card:after{
+ content:"";position:absolute;width:170px;height:170px;
+ right:-65px;top:-75px;border-radius:50%;
+ background:radial-gradient(circle,#b78b3b35,transparent 70%);
+}
+.balance-label{font-size:12px;color:#b8aa91;letter-spacing:1.5px}
+.balance{font-size:37px;font-weight:800;margin:13px 0;color:var(--gold)}
+.balance small{font-size:15px;font-weight:500}
+.balance-bottom{font-size:12px;color:var(--muted)}
+.section-title{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:25px 0 13px;
+}
+.section-title h2{font-size:18px;margin:0}
+.more{color:var(--gold);font-size:12px;background:none;border:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:15px;
+}
+.stat-icon{font-size:20px;margin-bottom:10px}
+.stat-number{font-size:21px;font-weight:bold}
+.stat-label{font-size:12px;color:var(--muted);margin-top:5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.action{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:19px 12px;text-align:center;
+ color:var(--text);
+}
+.action-icon{font-size:26px;margin-bottom:9px}
+.action-name{font-size:14px;font-weight:600}
+.action:active,.gift:active,.task:active{transform:scale(.98)}
+.notice{
+ background:#201c15;border:1px solid #554329;
+ border-radius:15px;padding:15px;margin-top:18px;
+ font-size:12px;color:#c7b797;line-height:1.6;
+}
+.page-heading{font-size:24px;margin:13px 0 7px}
+.page-description{font-size:13px;color:var(--muted);margin-bottom:19px}
+.task,.gift{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:15px;margin-bottom:11px;
+}
+.task{display:flex;align-items:center;gap:12px}
+.task-icon{
+ width:49px;height:49px;border-radius:14px;
+ background:#29241b;display:grid;place-items:center;font-size:23px;
+ flex-shrink:0;
+}
+.task-info{flex:1;min-width:0}
+.task-info strong{font-size:14px}
+.task-info p{font-size:11px;color:var(--muted);margin:6px 0 0}
+.reward{color:var(--gold);font-size:13px;font-weight:bold}
+.small-btn{
+ background:linear-gradient(135deg,var(--gold),var(--gold2));
+ border:0;border-radius:10px;padding:10px 12px;
+ color:#1b140a;font-size:12px;font-weight:bold;
+}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.gift{padding:12px;text-align:center;margin:0}
+.gift-image{
+ height:115px;border-radius:13px;background:#211e19;
+ display:grid;place-items:center;overflow:hidden;margin-bottom:12px;
+}
+.gift-image img{width:100%;height:100%;object-fit:contain}
+.gift-fallback{font-size:48px}
+.gift strong{font-size:13px;display:block}
+.gift-price{font-size:12px;color:var(--gold);margin:8px 0}
+.gift .small-btn{width:100%}
+.ref-card{
+ background:linear-gradient(145deg,#292319,#171613);
+ border:1px solid #51402a;border-radius:19px;padding:20px;
+}
+.ref-count{font-size:34px;font-weight:bold;color:var(--gold);margin:13px 0}
+.progress{height:8px;background:#39342b;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--gold);width:0%;transition:.3s}
+.ref-link{
+ background:#101010;border:1px solid var(--line);
+ border-radius:12px;padding:13px;font-size:11px;
+ color:#b9b3a7;overflow-wrap:anywhere;margin:15px 0;
+}
+.full-btn{
+ width:100%;padding:14px;border:0;border-radius:13px;
+ background:linear-gradient(135deg,var(--gold),var(--gold2));
+ color:#19130a;font-weight:bold;
+}
+.profile-card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:20px;text-align:center;
+}
+.profile-avatar{
+ width:75px;height:75px;border-radius:24px;
+ display:grid;place-items:center;margin:0 auto 13px;
+ background:linear-gradient(135deg,#e8bd68,#755324);
+ font-size:29px;color:#17120a;font-weight:bold;
+}
+.profile-id{font-size:12px;color:var(--muted);margin-top:7px}
+.history-row{
+ display:flex;justify-content:space-between;
+ padding:15px 0;border-bottom:1px solid var(--line);
+ font-size:13px;
+}
+.empty{
+ text-align:center;padding:35px 15px;color:var(--muted);
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;font-size:13px;line-height:1.6;
+}
+.empty-icon{font-size:34px;margin-bottom:10px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:grid;grid-template-columns:repeat(5,1fr);
+ background:#141416;border-top:1px solid var(--line);
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ z-index:10;
+}
+nav button{
+ border:0;background:none;color:var(--muted);
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+}
+nav button span{font-size:21px}
+nav button.active{color:var(--gold)}
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:30;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.show{display:flex}
+.modal{
+ width:100%;max-width:380px;background:#1b1a18;
+ border:1px solid #54432b;border-radius:20px;padding:22px;
+}
+.modal h3{margin:0 0 12px}
+.modal p{font-size:13px;color:#b9b3a7;line-height:1.6}
+.close{
+ float:right;background:none;border:0;color:white;font-size:22px;
+}
+.footer{text-align:center;color:#666;font-size:10px;margin:28px 0 10px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MORXXY <span>TASK</span></div>
+ <div class="avatar" id="avatar">M</div>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section class="page active" id="home">
+ <div class="hello" id="hello">Добро пожаловать!</div>
+ <h1>Главная</h1>
+
+ <div class="balance-card">
+  <div class="balance-label">ТВОЙ БАЛАНС</div>
+  <div class="balance"><span id="balance">0</span> <small>монет</small></div>
+  <div class="balance-bottom">Выполняй задания и получай награды</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <div class="stat-icon">📋</div>
+   <div class="stat-number" id="taskCount">0</div>
+   <div class="stat-label">Выполнено заданий</div>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">👥</div>
+   <div class="stat-number" id="refCount">0</div>
+   <div class="stat-label">Приглашено друзей</div>
+  </div>
+ </div>
+
+ <div class="section-title"><h2>Быстрый доступ</h2></div>
+ <div class="actions">
+  <button class="action" onclick="showPage('tasks')">
+   <div class="action-icon">📋</div><div class="action-name">Задания</div>
+  </button>
+  <button class="action" onclick="showPage('gifts')">
+   <div class="action-icon">🎁</div><div class="action-name">Подарки</div>
+  </button>
+  <button class="action" onclick="showPage('referrals')">
+   <div class="action-icon">👥</div><div class="action-name">Рефералы</div>
+  </button>
+  <button class="action" onclick="showPage('profile')">
+   <div class="action-icon">👤</div><div class="action-name">Профиль</div>
+  </button>
+ </div>
+
+ <div class="notice">
+  ✨ <b>Morxxy Task</b><br>
+  Выполняй задания, собирай монеты и обменивай их на подарки Telegram.
+ </div>
+</section>
+
+<!-- ЗАДАНИЯ -->
+<section class="page" id="tasks">
+ <h1 class="page-heading">Задания</h1>
+ <div class="page-description">Выполняй задания и зарабатывай монеты.</div>
+
+ <div id="tasksList" class="empty">
+  <div class="empty-icon">📋</div>
+  Пока нет доступных заданий.<br>
+  Новые задания появятся здесь.
+ </div>
+</section>
+
+<!-- ПОДАРКИ -->
+<section class="page" id="gifts">
+ <h1 class="page-heading">Подарки</h1>
+ <div class="page-description">Обменивай монеты на подарки Telegram.</div>
+
+ <div id="giftsList" class="empty">
+  <div class="empty-icon">🎁</div>
+  Каталог подарков ещё не подключён.<br>
+  После подключения сервера здесь появятся настоящие подарки Telegram и их изображения.
+ </div>
+ <div class="notice">
+  <b>Как получить подарок?</b><br>
+  После оформления покупки создаётся заявка. Для её получения потребуется выполнить условия реферальной программы или дождаться окончания срока ожидания. Выдачу подтверждает модератор.
+ </div>
+</section>
+
+<!-- РЕФЕРАЛЫ -->
+<section class="page" id="referrals">
+ <h1 class="page-heading">Реферальная система</h1>
+ <div class="page-description">Приглашай друзей и получай награды.</div>
+
+ <div class="ref-card">
+  <div class="balance-label">ТВОИ ПРИГЛАШЕНИЯ</div>
+  <div class="ref-count"><span id="refProgress">0</span> / <span id="refTarget">5</span></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div style="font-size:12px;color:#b9b3a7">
+   Приглашай друзей по своей ссылке.
+  </div>
+ </div>
+
+ <div class="section-title"><h2>Твоя ссылка</h2></div>
+ <div class="ref-link" id="refLink">Ссылка появится после подключения Telegram-бота.</div>
+ <button class="full-btn" onclick="copyRef()">Скопировать ссылку</button>
+
+ <div class="notice">
+  Учитываются новые пользователи, зарегистрированные по твоей ссылке. Приглашения должны проходить проверку.
+ </div>
+</section>
+
+<!-- ПРОФИЛЬ -->
+<section class="page" id="profile">
+ <h1 class="page-heading">Профиль</h1>
+ <div class="page-description">Твоя информация в Morxxy Task.</div>
+
+ <div class="profile-card">
+  <div class="profile-avatar" id="profileAvatar">M</div>
+  <b id="userName">Пользователь Telegram</b>
+  <div class="profile-id">ID: <span id="userId">Не подключён</span></div>
+ </div>
+
+ <div class="section-title"><h2>Статистика</h2></div>
+ <div class="stats">
+  <div class="stat">
+   <div class="stat-number" id="profileBalance">0</div>
+   <div class="stat-label">Монет на балансе</div>
+  </div>
+  <div class="stat">
+   <div class="stat-number" id="profileRefs">0</div>
+   <div class="stat-label">Рефералов</div>
+  </div>
+ </div>
+
+ <div class="section-title"><h2>История операций</h2></div>
+ <div class="empty">
+  <div class="empty-icon">📜</div>
+  История появится после подключения базы данных.
+ </div>
+</section>
+
+<div class="footer">MORXXY TASK · REWARDS PLATFORM</div>
+</main>
+
+<!-- НИЖНЕЕ МЕНЮ -->
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')">
+  <span>⌂</span>Главная
+ </button>
+ <button data-page="tasks" onclick="showPage('tasks')">
+  <span>▤</span>Задания
+ </button>
+ <button data-page="gifts" onclick="showPage('gifts')">
+  <span>🎁</span>Подарки
+ </button>
+ <button data-page="referrals" onclick="showPage('referrals')">
+  <span>♧</span>Друзья
+ </button>
+ <button data-page="profile" onclick="showPage('profile')">
+  <span>♙</span>Профиль
+ </button>
+</nav>
+
+<!-- ОКНО УВЕДОМЛЕНИЯ -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">×</button>
+  <h3 id="modalTitle">Уведомление</h3>
+  <p id="modalText"></p>
+  <button class="full-btn" onclick="closeModal()">Понятно</button>
+ </div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+ tg.setHeaderColor('#0d0d0f');
+ tg.setBackgroundColor('#0d0d0f');
+}
+
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+ window.scrollTo(0,0);
+ if(tg) tg.HapticFeedback.impactOccurred('light');
+}
+
+function notify(title,text){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ document.getElementById('modalBg').classList.add('show');
+ if(tg) tg.HapticFeedback.notificationOccurred('success');
+}
+function closeModal(){
+ document.getElementById('modalBg').classList.remove('show');
+}
+
+async function copyRef(){
+ const link=document.getElementById('refLink').textContent;
+ if(!link.startsWith('https://')){
+  notify('Скоро будет доступно','Сначала необходимо подключить Telegram-бота.');
+  return;
+ }
+ try{
+  if(navigator.clipboard) await navigator.clipboard.writeText(link);
+  else if(tg) tg.switchInlineQuery(link);
+  notify('Скопировано','Реферальная ссылка скопирована.');
+ }catch(e){
+  notify('Ссылка',link);
+ }
+}
+
+// Данные Telegram используются только для отображения.
+// Для авторизации сервер обязан проверять initData.
+function loadTelegramUser(){
+ if(!tg || !tg.initDataUnsafe || !tg.initDataUnsafe.user) return;
+ const user=tg.initDataUnsafe.user;
+ const name=user.first_name || 'Пользователь';
+ document.getElementById('hello').textContent='Привет, '+name+'!';
+ document.getElementById('userName').textContent=
+  [user.first_name,user.last_name].filter(Boolean).join(' ') || name;
+ document.getElementById('userId').textContent=user.id;
+ document.getElementById('avatar').textContent=name[0].toUpperCase();
+ document.getElementById('profileAvatar').textContent=name[0].toUpperCase();
+}
+
+// Каталог подарков загружается с защищённого сервера.
+// Ожидаемый формат:
+// [{id,name,stars,image_url,coin_price}]
+async function loadGifts(){
+ try{
+  const response=await fetch('/api/gifts');
+  if(!response.ok) return;
+  const gifts=await response.json();
+  if(!Array.isArray(gifts)) return;
+
+  const list=document.getElementById('giftsList');
+  list.className='gift-grid';
+  list.innerHTML='';
+
+  gifts.forEach(gift=>{
+   const card=document.createElement('div');
+   card.className='gift';
+
+   const image=document.createElement('div');
+   image.className='gift-image';
+
+   const img=document.createElement('img');
+   img.src=gift.image_url;
+   img.alt=gift.name;
+   img.onerror=()=>{
+    image.innerHTML='<div class="gift-fallback">🎁</div>';
+   };
+   image.appendChild(img);
+
+   const title=document.createElement('strong');
+   title.textContent=gift.name;
+
+   const price=document.createElement('div');
+   price.className='gift-price';
+   price.textContent=gift.coin_price+' монет';
+
+   const button=document.createElement('button');
+   button.className='small-btn';
+   button.textContent='Подробнее';
+   button.onclick=()=>notify('Подарок',
+    'Покупка станет доступна после подключения сервера и системы заявок.');
+
+   card.append(image,title,price,button);
+   list.appendChild(card);
+  });
+ }catch(e){
+  console.log('Каталог подарков пока недоступен');
+ }
+}
+
+loadTelegramUser();
+loadGifts();
+</script>
+</body>
+</html>
