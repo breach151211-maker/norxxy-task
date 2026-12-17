@@ -34,30 +34,20 @@ h2{font-size:20px;margin:27px 2px 14px}
 .title{font-size:26px;margin:8px 0}
 .desc{color:#aaa;font-size:14px;line-height:1.55}
 .box{margin-top:14px;padding:18px;border:1px solid #765a32;border-radius:18px;background:#17130e;line-height:1.6;font-size:14px}
-.box b{color:#f1c46c}
 .action{margin-top:16px;background:linear-gradient(100deg,#ffe0a0,#d49a3e);color:#17100a;border:0;border-radius:25px;padding:13px 18px;font-weight:bold;width:100%;font-size:15px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #594326;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
 .nav button{background:none;color:#999;font-size:11px;border:0;padding:5px}
 .nav button.active{color:#f0bd5c}
 .note{color:#777;text-align:center;font-size:11px;margin:24px 0}
-.profile-line{padding:10px 0;border-bottom:1px solid #49371f}
-.profile-line:last-child{border-bottom:0}
-.profile-line span{display:block;color:#aaa;font-size:12px}
-.profile-line strong{display:block;color:#f3c46c;font-size:14px;overflow-wrap:anywhere}
 @media(max-width:360px){.logo{font-size:21px}.card{padding:12px;min-height:115px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <header class="head">
-<div class="logo">
-<div class="mark">M</div>
-<div>MORXXY <span>TASK</span></div>
-</div>
+<div class="logo"><div class="mark">M</div><div>MORXXY <span>TASK</span></div></div>
 <div class="avatar" id="avatar">M</div>
 </header>
-
 <div class="tag">Зарабатывай. Развивайся. Получай награды.</div>
 
 <section class="page active" id="home">
@@ -66,116 +56,29 @@ h2{font-size:20px;margin:27px 2px 14px}
 <div class="amount">0.00 <small>монет</small></div>
 <div class="hint">Выполняй задания и получай награды</div>
 </div>
-
 <h2>Быстрый доступ</h2>
 <div class="grid">
-<button class="card" onclick="openPage('tasks')">
-<span class="symbol">▤</span>
-<b>Задания</b>
-<small>Выполняй задания и зарабатывай</small>
-</button>
-
-<button class="card" onclick="openPage('gifts')">
-<span class="symbol">◇</span>
-<b>Подарки</b>
-<small>Каталог подарков Telegram</small>
-</button>
-
-<button class="card" onclick="openPage('friends')">
-<span class="symbol">♧</span>
-<b>Рефералы</b>
-<small>Приглашай друзей и получай бонусы</small>
-</button>
-
-<button class="card" onclick="openPage('tiktok')">
-<span class="symbol">♪</span>
-<b>Деньги за TikTok</b>
-<small>Условия участия и проверка просмотров</small>
-</button>
+<button class="card" onclick="openPage('tasks')"><span class="symbol">▤</span><b>Задания</b><small>Выполняй задания и зарабатывай</small></button>
+<button class="card" onclick="openPage('gifts')"><span class="symbol">◇</span><b>Подарки</b><small>Каталог подарков Telegram</small></button>
+<button class="card" onclick="openPage('friends')"><span class="symbol">♧</span><b>Рефералы</b><small>Приглашай друзей и получай бонусы</small></button>
+<button class="card" onclick="openPage('tiktok')"><span class="symbol">♪</span><b>Деньги за TikTok</b><small>Условия участия и проверка просмотров</small></button>
 </div>
-
-<div class="box">
-<b>Твой профиль</b>
-<p class="hint" id="userline">Открой приложение через Telegram, чтобы увидеть данные своего аккаунта.</p>
-</div>
+<div class="box"><b>Твой профиль</b><p class="hint" id="userline">Войди через Telegram, чтобы увидеть свой профиль.</p></div>
 </section>
 
-<section class="page" id="tasks">
-<h1 class="title">Задания</h1>
-<p class="desc">Выполняй задания и получай монеты на свой баланс.</p>
-<div class="box">
-<b>Пока заданий нет</b>
-<p class="desc">Новые задания появятся здесь после подключения системы.</p>
-</div>
-</section>
-
-<section class="page" id="gifts">
-<h1 class="title">Подарки</h1>
-<p class="desc">Каталог подарков Telegram и условия их получения.</p>
-<div class="box">
-<b>Каталог подарков</b>
-<p>Каталог пока готовится.</p>
-<p class="desc">Стоимость каждого подарка будет указана в монетах. Сейчас оформление заявок недоступно.</p>
-</div>
-</section>
-
-<section class="page" id="friends">
-<h1 class="title">Рефералы</h1>
-<p class="desc">Приглашай друзей и получай бонусы за участие в программе.</p>
-<div class="box">
-<b>Твоя реферальная ссылка</b>
-<p class="desc">Персональная ссылка и информация о бонусах появятся после подключения бота и базы данных.</p>
-</div>
-</section>
-
-<section class="page" id="tiktok">
-<h1 class="title">Деньги за TikTok</h1>
-<p class="desc">Информация об условиях участия и проверке просмотров.</p>
-<div class="box">
-<b>Как принять участие</b><br>
+<section class="page" id="tasks"><h1 class="title">Задания</h1><p class="desc">Доступные задания будут опубликованы здесь.</p><div class="box">Пока заданий нет.</div></section>
+<section class="page" id="gifts"><h1 class="title">Подарки</h1><p class="desc">Каталог настоящих Telegram-подарков появится после подключения сервера.</p><div class="box">Пока каталог не подключён.</div></section>
+<section class="page" id="friends"><h1 class="title">Рефералы</h1><p class="desc">Приглашай друзей по личной ссылке.</p><div class="box">Реферальная ссылка появится после подключения бота и базы данных.</div></section>
+<section class="page" id="tiktok"><h1 class="title">Деньги за TikTok</h1><p class="desc">Порядок участия и отправка ролика на проверку.</p><div class="box">
 1. Напиши <b>@morxx_y</b> в личные сообщения Telegram.<br>
-2. Получи актуальные условия и инструкцию.<br>
-3. Согласуй требования к публикации.<br>
-4. Отправь ссылку на ролик для проверки.<br>
-5. После проверки уточни условия возможной выплаты.
-
+2. Получи баннер и инструкцию.<br>
+3. Опубликуй ролик по условиям программы.<br>
+4. Отправь ссылку на проверку.<br>
+5. После подтверждения просмотров согласуется выплата.
 <hr style="border-color:#49371f">
-
-<b>Указанные тарифы:</b><br>
-$1 за 1 000 просмотров<br>
-$120 за 100 000 просмотров<br>
-$1 500 за 1 000 000 просмотров
-
-<hr style="border-color:#49371f">
-<p class="desc">Перед публикацией уточни у администратора критерии проверки, подтверждение просмотров и условия выплаты. Тарифы требуют подтверждения.</p>
-</div>
-<button class="action" onclick="contact()">Написать @morxx_y</button>
-</section>
-
-<section class="page" id="profile">
-<h1 class="title">Профиль</h1>
-<p class="desc">Информация о твоём аккаунте Telegram.</p>
-
-<div class="box" id="profilebox">
-<div class="profile-line">
-<span>Имя</span>
-<strong>Не определено</strong>
-</div>
-<div class="profile-line">
-<span>Имя пользователя</span>
-<strong>Не указано</strong>
-</div>
-<div class="profile-line">
-<span>Telegram ID</span>
-<strong>Недоступен</strong>
-</div>
-<div class="profile-line">
-<span>Баланс</span>
-<strong>0.00 монет</strong>
-</div>
-</div>
-</section>
-
+<b>Тарифы:</b><br>$1 за 1 000 просмотров<br>$120 за 100 000 просмотров<br>$1 500 за 1 000 000 просмотров
+</div><button class="action" onclick="contact()">Написать @morxx_y</button></section>
+<section class="page" id="profile"><h1 class="title">Профиль</h1><div class="box" id="profilebox">Профиль Telegram появится здесь.</div></section>
 <p class="note">MORXXY TASK · Интерфейс приложения</p>
 </div>
 
@@ -188,70 +91,24 @@ $1 500 за 1 000 000 просмотров
 </nav>
 
 <script>
-const tg = window.Telegram?.WebApp;
-
-if (tg) {
-  tg.ready();
-  tg.expand();
-
-  const u = tg.initDataUnsafe?.user;
-
-  if (u) {
-    const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Пользователь';
-    const username = u.username ? '@' + u.username : 'Не указано';
-
-    document.getElementById('avatar').textContent =
-      (u.first_name || 'M').charAt(0).toUpperCase();
-
-    document.getElementById('userline').textContent =
-      name + (u.username ? ' · ' + username : '');
-
-    const profile = document.getElementById('profilebox');
-    profile.replaceChildren();
-
-    const rows = [
-      ['Имя', name],
-      ['Имя пользователя', username],
-      ['Telegram ID', u.id ? String(u.id) : 'Недоступен'],
-      ['Баланс', '0.00 монет']
-    ];
-
-    rows.forEach(([label, value]) => {
-      const line = document.createElement('div');
-      line.className = 'profile-line';
-
-      const caption = document.createElement('span');
-      caption.textContent = label;
-
-      const result = document.createElement('strong');
-      result.textContent = value;
-
-      line.append(caption, result);
-      profile.appendChild(line);
-    });
-  }
+const tg=window.Telegram?.WebApp;
+if(tg){
+tg.ready();tg.expand();
+const u=tg.initDataUnsafe?.user;
+if(u){
+const n=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Пользователь';
+document.getElementById('avatar').textContent=(u.first_name||'M')[0].toUpperCase();
+document.getElementById('userline').textContent=n+(u.username?' · @'+u.username:'');
+document.getElementById('profilebox').textContent=n+(u.id?' · Telegram ID: '+u.id:'');
+}}
+function openPage(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
+document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));
+window.scrollTo(0,0);
 }
-
-function openPage(id) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.toggle('active', page.id === id);
-  });
-
-  document.querySelectorAll('.nav button').forEach(button => {
-    button.classList.toggle('active', button.dataset.id === id);
-  });
-
-  window.scrollTo(0, 0);
-}
-
-function contact() {
-  const url = 'https://t.me/morxx_y';
-
-  if (tg?.openTelegramLink) {
-    tg.openTelegramLink(url);
-  } else {
-    window.location.href = url;
-  }
+function contact(){
+if(tg?.openTelegramLink)tg.openTelegramLink('https://t.me/morxx_y');
+else location.href='https://t.me/morxx_y';
 }
 </script>
 </body>
